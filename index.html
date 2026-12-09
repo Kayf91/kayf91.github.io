@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAYF. — Toutes nos bonnes affaires</title>
+<meta name="description" content="Retrouvez toutes nos bonnes affaires au même endroit : boutique, Vinted, Leboncoin, TikTok, Instagram, YouTube.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="KAYF.">
+<meta property="og:description" content="Retrouvez toutes nos bonnes affaires au même endroit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='900' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<script>
+/* =====================================================================
+   ✏️  ZONE À MODIFIER — tout se règle ici, pas besoin de toucher au reste
+   ===================================================================== */
+
+/* 1) TA MARQUE */
+const MARQUE = {
+  nom: "KAYF.",
+  slogan: "Retrouvez toutes nos bonnes affaires au même endroit.",
+  logo: "",            // laisse vide pour le logo texte, ou mets "photos/logo.png"
+  atouts: ["Envoi rapide", "Articles vérifiés", "Réponse en moins de 24 h"],
+};
+
+/* 2) TES COMPTES — remplace TON_PSEUDO / TON_ID par les tiens */
+const COMPTES = {
+  vinted:    "https://www.vinted.fr/member/186137340",
+  leboncoin: "https://www.leboncoin.fr/profile/f6dab725-9f59-4d4a-a01a-0b9ca7849cb0",
+  tiktok:    "https://www.tiktok.com/@kayf91100",
+  instagram: "",   // à remplir quand tu auras le lien, puis remets le bouton Instagram dans BOUTONS
+  youtube:   "",   // à remplir quand tu auras le lien, puis remets le bouton YouTube dans BOUTONS
+  snapchat:  "https://www.snapchat.com/add/hiba_dehimi2020",
+  whatsapp:  "33660692226",   // ton numéro au format international, sans + ni espaces (06 12 34 56 78 → 33612345678)
+};
+
+/* 3) LES BOUTONS DE LA PAGE — l'ordre ici = l'ordre sur la page.
+      Pour ajouter un réseau : copie une ligne et change le texte et le lien.
+      Pour en retirer un : supprime sa ligne.
+      icone : 1 à 3 lettres, ou "sac" pour l'icône boutique. */
+const BOUTONS = [
+  { texte: "Notre boutique KAYF", detail: "Tout notre catalogue",        lien: "#boutique",        icone: "sac", vedette: true },
+  { texte: "Vinted",              detail: "KAYFA · Notre profil vendeur", lien: COMPTES.vinted,    icone: "V" },
+  { texte: "Leboncoin",           detail: "Nos annonces",                lien: COMPTES.leboncoin,  icone: "lbc" },
+  { texte: "TikTok",              detail: "@kayf91100 · Nos vidéos",     lien: COMPTES.tiktok,     icone: "TT" },
+  { texte: "Snapchat",            detail: "Ajoute-nous",                 lien: COMPTES.snapchat,   icone: "SC" },
+  // { texte: "Instagram",        detail: "Photos et stories",           lien: COMPTES.instagram,  icone: "IG" },
+  // { texte: "YouTube",          detail: "Notre chaîne",                lien: COMPTES.youtube,    icone: "YT" },
+];
+
+/* 4) NOUS CONTACTER */
+const CONTACTS = [
+  { texte: "WhatsApp",  detail: "Appelle-nous ou écris-nous", lien: "https://wa.me/" + COMPTES.whatsapp, icone: "WA", vedette: true },
+];
+
+/* 5) LA FENÊTRE « ACHETER » — l'ordre ici = l'ordre dans la fenêtre.
+      type "vinted" / "leboncoin" : ouvre l'annonce de l'article si tu l'as renseignée, sinon ton profil
+      type "whatsapp" : ouvre WhatsApp avec un message pré-rempli (nom + prix de l'article)
+      type "copier"   : copie le message puis ouvre l'appli (Snap, TikTok… n'acceptent pas de message pré-rempli) */
+const ACHETER_VIA = [
+  { nom: "WhatsApp",  detail: "Le plus rapide · appel ou message", icone: "WA", lien: "https://wa.me/" + COMPTES.whatsapp, type: "whatsapp", vedette: true },
+  { nom: "Vinted",    detail: "Paiement et livraison sécurisés", icone: "V",   lien: COMPTES.vinted,    type: "vinted" },
+  { nom: "Leboncoin", detail: "Paiement et livraison sécurisés", icone: "lbc", lien: COMPTES.leboncoin, type: "leboncoin" },
+  { nom: "Snapchat",  detail: "Message copié, colle-le en DM",   icone: "SC",  lien: COMPTES.snapchat,  type: "copier" },
+  { nom: "TikTok",    detail: "Message copié, colle-le en DM",   icone: "TT",  lien: COMPTES.tiktok,    type: "copier" },
+];
+
+/* 6) TES ARTICLES — ils sont dans le fichier articles.js (générés depuis ton gestionnaire de stock).
+      Ouvre articles.js pour changer un prix, retirer un article vendu, etc. */
+
+/* ===================== FIN DE LA ZONE À MODIFIER ===================== */
+</script>
+<script src="articles.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--noir:#0a0a0a;--texte:#18181b;--gris:#71717a;--gris-clair:#a1a1aa;--bord:#e4e4e7;--fond2:#f4f4f5;--r:16px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--texte);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.bloque{overflow:hidden}
+.page{max-width:480px;margin:0 auto;padding:44px 18px calc(32px + env(safe-area-inset-bottom))}
+
+/* En-tête */
+.hero{text-align:center}
+.logo{width:92px;height:92px;border-radius:50%;background:var(--noir);color:#fff;display:grid;place-items:center;margin:0 auto 16px;font-weight:900;font-size:21px;letter-spacing:.02em;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--bord)}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:30px;font-weight:850;letter-spacing:-.035em;margin:0;line-height:1.1}
+.slogan{color:var(--gris);margin:8px auto 0;max-width:30ch}
+.atouts{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.atouts li{font-size:12px;font-weight:600;color:#3f3f46;background:var(--fond2);border-radius:999px;padding:5px 11px 5px 8px;display:inline-flex;align-items:center;gap:5px}
+.atouts svg{width:13px;height:13px}
+
+/* Sections */
+section{margin-top:32px}
+.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:0 0 12px 4px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between}
+.compteur{font-size:12px;color:var(--gris);margin-right:4px}
+
+/* Boutons-liens */
+.liste{display:flex;flex-direction:column;gap:10px}
+.lien{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 14px;border:1px solid var(--bord);border-radius:var(--r);text-decoration:none;color:inherit;background:#fff;transition:transform .15s,border-color .15s;-webkit-tap-highlight-color:transparent;cursor:pointer;font:inherit;text-align:left;width:100%}
+.lien:hover{border-color:var(--gris-clair)}
+.lien:active{transform:scale(.98)}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--noir);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.ico svg{width:20px;height:20px}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.txt strong{font-size:15.5px;font-weight:650}
+.txt small{color:var(--gris);font-size:13px}
+.chev{color:var(--gris-clair);display:grid}
+.chev svg{width:18px;height:18px}
+.lien.vedette{background:var(--noir);border-color:var(--noir);color:#fff}
+.lien.vedette .ico{background:#fff;color:var(--noir)}
+.lien.vedette small{color:var(--gris-clair)}
+.lien.vedette .chev{color:#fff}
+
+/* Boutique */
+.recherche{position:relative;margin-bottom:10px}
+.recherche svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--gris);pointer-events:none}
+.recherche input{width:100%;height:46px;border:1px solid var(--bord);border-radius:14px;padding:0 14px 0 42px;font:inherit;font-size:16px;background:var(--fond2);color:var(--texte);outline:none;-webkit-appearance:none;appearance:none}
+.recherche input:focus{border-color:var(--noir);background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--bord);background:#fff;font:inherit;font-size:13px;font-weight:600;color:#3f3f46;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--noir);border-color:var(--noir);color:#fff}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.carte{display:flex;flex-direction:column;scroll-margin-top:24px}
+.media{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--fond2)}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;color:#d4d4d8}
+.ph svg{width:46px;height:46px}
+.badge{position:absolute;top:8px;left:8px;background:#fff;color:var(--noir);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.badge.noir{background:var(--noir);color:#fff}
+.badge.promo{left:auto;right:8px}
+.infos{padding:9px 2px 10px;flex:1}
+.infos h3{font-size:14px;font-weight:600;margin:0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;color:var(--gris);margin:3px 0 0}
+.prix{font-size:16.5px;font-weight:800;margin:5px 0 0;letter-spacing:-.01em}
+.prix s{font-size:12px;font-weight:500;color:var(--gris-clair);margin-left:6px}
+.acheter{height:42px;border:0;border-radius:12px;background:var(--noir);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.acheter:active{transform:scale(.97)}
+.acheter:disabled{background:var(--fond2);color:var(--gris-clair);cursor:not-allowed}
+.vendu .media img,.vendu .ph{filter:grayscale(1);opacity:.5}
+.vendu .prix{color:var(--gris-clair)}
+.vide{text-align:center;color:var(--gris);padding:24px 0;margin:0}
+
+/* Pied de page */
+footer{margin-top:44px;text-align:center;color:var(--gris-clair);font-size:12px}
+.actions{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--bord);border-radius:999px;background:#fff;font:inherit;font-size:13.5px;font-weight:650;color:var(--texte);cursor:pointer;text-decoration:none}
+.btn-sec:hover{border-color:var(--gris-clair)}
+.btn-sec svg{width:16px;height:16px}
+
+/* Fenêtre du bas */
+.voile{position:fixed;inset:0;background:rgba(10,10,10,0);display:flex;align-items:flex-end;justify-content:center;z-index:50;transition:background .25s}
+.voile.ouvert{background:rgba(10,10,10,.45)}
+.feuille{position:relative;width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.voile.ouvert .feuille{transform:none}
+@media (min-width:560px){
+  .voile{align-items:center}
+  .feuille{border-radius:24px;transform:translateY(24px);opacity:0;transition:transform .25s,opacity .25s;padding-bottom:22px}
+  .voile.ouvert .feuille{opacity:1}
+}
+.poignee{width:40px;height:5px;border-radius:9px;background:var(--bord);margin:0 auto 12px}
+.fermer{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--fond2);cursor:pointer;color:var(--texte);display:grid;place-items:center}
+.fermer svg{width:16px;height:16px}
+.resume{display:flex;gap:12px;align-items:center;padding:4px 44px 16px 0;border-bottom:1px solid var(--bord);margin-bottom:16px}
+.mini{width:58px;height:72px;border-radius:10px;overflow:hidden;background:var(--fond2);flex:none;display:grid;place-items:center;color:#d4d4d8}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini svg{width:26px;height:26px}
+.resume h2{font-size:16px;margin:0;line-height:1.3}
+.resume p{margin:2px 0 0;font-size:13px;color:var(--gris)}
+.resume .prix{color:var(--texte)}
+.titre-opt{font-size:18px;font-weight:750;letter-spacing:-.01em;margin:0 0 12px}
+.note{font-size:12px;color:var(--gris);text-align:center;margin:16px 0 0}
+.feuille-qr{text-align:center;padding-top:6px}
+.feuille-qr h2{font-size:18px;margin:0 0 4px}
+.feuille-qr p{color:var(--gris);font-size:13px;margin:0 auto;max-width:32ch}
+.qr{display:block;width:240px;height:240px;margin:16px auto 10px;border-radius:14px;border:1px solid var(--bord);background:var(--fond2)}
+.url{font-size:12.5px;word-break:break-all;color:var(--texte);font-weight:600;margin:0 0 16px!important}
+.feuille-qr .actions{margin:0}
+
+/* Notification */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--noir);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+
+:focus-visible{outline:2px solid var(--noir);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="logo" id="logo"></div>
+    <h1 id="marque"></h1>
+    <p class="slogan" id="slogan"></p>
+    <ul class="atouts" id="atouts"></ul>
+  </header>
+
+  <section aria-labelledby="t-liens">
+    <h2 class="label" id="t-liens">Nos liens</h2>
+    <nav class="liste" id="liens"></nav>
+  </section>
+
+  <section id="boutique" aria-labelledby="t-boutique">
+    <div class="section-head">
+      <h2 class="label" id="t-boutique">Boutique</h2>
+      <span class="compteur" id="compteur"></span>
+    </div>
+    <div class="recherche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" aria-label="Catégories"></div>
+    <div class="grille" id="grille"></div>
+    <p class="vide" id="vide" hidden>Aucun article ne correspond à ta recherche.</p>
+  </section>
+
+  <section aria-labelledby="t-contact">
+    <h2 class="label" id="t-contact">Nous contacter</h2>
+    <div class="liste" id="contacts"></div>
+  </section>
+
+  <footer>
+    <div class="actions">
+      <button class="btn-sec" id="btn-partager" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        Partager
+      </button>
+      <button class="btn-sec" id="btn-qr" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        QR code
+      </button>
+    </div>
+    <p>© <span id="annee"></span> <span id="marque-pied"></span> · Tous droits réservés</p>
+  </footer>
+</main>
+
+<div class="voile" id="voile" hidden>
+  <div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Fenêtre">
+    <div class="poignee" aria-hidden="true"></div>
+    <button class="fermer" id="fermer" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="contenu"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+
+  var ICONES = {
+    sac: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5h13l-1 12.5h-11z"/><path d="M9 7.5V7a3 3 0 0 1 6 0v.5"/></svg>',
+    fleche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    cintre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7a2 2 0 1 1 2 2c-.6 0-1 .4-1 1v1"/><path d="M11 11l8.6 5.4c.9.6.5 1.6-.5 1.6H4.9c-1 0-1.4-1-.5-1.6L11 11"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+
+  /* Petit utilitaire pour créer des éléments sans risque */
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (v == null || v === false) return;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k === "html") el.innerHTML = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      el.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return el;
+  }
+
+  function icone(code) {
+    var t = h("span", { class: "ico", "aria-hidden": "true" });
+    if (ICONES[code]) t.innerHTML = ICONES[code]; else t.textContent = code || "•";
+    return t;
+  }
+
+  function externe(url) { return /^(https?:|mailto:|tel:)/i.test(url || ""); }
+
+  function boutonLien(b, onclick) {
+    var a = h("a", { class: "lien" + (b.vedette ? " vedette" : ""), href: b.lien || "#", onclick: onclick },
+      icone(b.icone),
+      h("span", { class: "txt" }, h("strong", { text: b.texte || b.nom }), b.detail ? h("small", { text: b.detail }) : null),
+      h("span", { class: "chev", "aria-hidden": "true", html: ICONES.fleche })
+    );
+    if (externe(b.lien)) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+
+  function prix(n) {
+    return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+  }
+
+  function urlPage() { return location.origin + location.pathname; }
+  function enLigne() { return /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
+
+  /* Notification */
+  var minuteur;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("visible");
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () { t.classList.remove("visible"); }, 2600);
+  }
+
+  function copier(texte) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texte).catch(function () { return copierAncien(texte); });
+    }
+    return Promise.resolve(copierAncien(texte));
+  }
+  function copierAncien(texte) {
+    var ta = h("textarea", { readonly: true, style: "position:fixed;opacity:0;top:0" });
+    ta.value = texte; document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+
+  /* ---------- En-tête ---------- */
+  document.title = MARQUE.nom + " — Toutes nos bonnes affaires";
+  $("#marque").textContent = MARQUE.nom;
+  $("#marque-pied").textContent = MARQUE.nom;
+  $("#slogan").textContent = MARQUE.slogan;
+  $("#annee").textContent = new Date().getFullYear();
+  if (MARQUE.logo) $("#logo").append(h("img", { src: MARQUE.logo, alt: "Logo " + MARQUE.nom }));
+  else $("#logo").textContent = MARQUE.nom;
+  (MARQUE.atouts || []).forEach(function (a) {
+    $("#atouts").append(h("li", null, h("span", { html: ICONES.check, "aria-hidden": "true", style: "display:grid" }), a));
+  });
+
+  /* ---------- Liens & contacts ---------- */
+  BOUTONS.forEach(function (b) { $("#liens").append(boutonLien(b)); });
+  CONTACTS.forEach(function (b) { $("#contacts").append(boutonLien(b)); });
+
+  /* ---------- Boutique ---------- */
+  var filtre = "Tout", recherche = "";
+  var compte = {};
+  PRODUITS.forEach(function (p) { if (p.categorie && !p.vendu) compte[p.categorie] = (compte[p.categorie] || 0) + 1; });
+  var categories = ["Tout"].concat(Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; }));
+
+  function dessinerChips() {
+    var c = $("#chips"); c.textContent = "";
+    if (categories.length < 3) { c.hidden = true; return; }
+    categories.forEach(function (cat) {
+      c.append(h("button", { class: "chip", type: "button", "aria-pressed": String(cat === filtre),
+        onclick: function () { filtre = cat; dessinerChips(); dessinerGrille(); } }, cat));
+    });
+  }
+
+  function vignette(p, classe) {
+    return p.photo
+      ? h("img", { src: p.photo, alt: p.nom, loading: "lazy", decoding: "async" })
+      : h("div", { class: classe || "ph", html: ICONES.cintre, "aria-hidden": "true" });
+  }
+
+  function details(p) {
+    var t = p.taille ? (/^unique$/i.test(p.taille) ? "Taille unique" : "Taille " + p.taille) : "";
+    return [t, p.etat, p.stock > 1 ? p.stock + " dispo" : ""].filter(Boolean).join(" · ");
+  }
+
+  function carte(p) {
+    var promo = p.ancienPrix && p.ancienPrix > p.prix ? "-" + Math.round((1 - p.prix / p.ancienPrix) * 100) + " %" : "";
+    return h("article", { class: "carte" + (p.vendu ? " vendu" : ""), id: "produit-" + p.id },
+      h("div", { class: "media" },
+        vignette(p),
+        p.vendu ? h("span", { class: "badge noir", text: "Vendu" }) : (p.nouveau ? h("span", { class: "badge", text: "Nouveau" }) : null),
+        !p.vendu && promo ? h("span", { class: "badge noir promo", text: promo }) : null
+      ),
+      h("div", { class: "infos" },
+        h("h3", { text: p.nom }),
+        details(p) ? h("p", { class: "meta", text: details(p) }) : null,
+        h("p", { class: "prix" }, prix(p.prix), p.ancienPrix && !p.vendu ? h("s", { text: prix(p.ancienPrix) }) : null)
+      ),
+      h("button", { class: "acheter", type: "button", disabled: !!p.vendu, "aria-label": (p.vendu ? "Vendu : " : "Acheter : ") + p.nom,
+        onclick: function () { ouvrirAchat(p); } }, p.vendu ? "Vendu" : "Acheter")
+    );
+  }
+
+  function normaliser(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+  function dessinerGrille() {
+    var q = normaliser(recherche);
+    var liste = PRODUITS.filter(function (p) {
+      if (filtre !== "Tout" && p.categorie !== filtre) return false;
+      if (!q) return true;
+      return normaliser([p.nom, p.categorie, p.taille, p.etat].join(" ")).indexOf(q) >= 0;
+    }).sort(function (a, b) { return (a.vendu ? 1 : 0) - (b.vendu ? 1 : 0); });
+    var g = $("#grille"); g.textContent = "";
+    liste.forEach(function (p) { g.append(carte(p)); });
+    $("#vide").hidden = liste.length > 0;
+    var dispo = PRODUITS.filter(function (p) { return !p.vendu; }).length;
+    $("#compteur").textContent = dispo + (dispo > 1 ? " articles disponibles" : " article disponible");
+  }
+
+  $("#q").addEventListener("input", function (e) { recherche = e.target.value; dessinerGrille(); });
+  dessinerChips();
+  dessinerGrille();
+
+  /* ---------- Fenêtre du bas ---------- */
+  var voile = $("#voile"), feuille = $("#feuille"), contenu = $("#contenu"), dernierFocus = null;
+
+  function ouvrir(noeud, titre) {
+    contenu.textContent = "";
+    contenu.append(noeud);
+    feuille.setAttribute("aria-label", titre);
+    dernierFocus = document.activeElement;
+    voile.hidden = false;
+    document.body.classList.add("bloque");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { voile.classList.add("ouvert"); }); });
+    setTimeout(function () { $("#fermer").focus({ preventScroll: true }); }, 50);
+  }
+
+  function fermer() {
+    if (voile.hidden) return;
+    voile.classList.remove("ouvert");
+    document.body.classList.remove("bloque");
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    setTimeout(function () { voile.hidden = true; contenu.textContent = ""; }, 300);
+    if (dernierFocus) dernierFocus.focus({ preventScroll: true });
+  }
+
+  $("#fermer").addEventListener("click", fermer);
+  voile.addEventListener("click", function (e) { if (e.target === voile) fermer(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+
+  /* ---------- « Acheter » ---------- */
+  function message(p) {
+    var lien = enLigne() ? "\n" + urlPage() + "#produit-" + p.id : "";
+    return "Bonjour " + MARQUE.nom.replace(/\.$/, "") + " ! Je suis intéressé(e) par « " + p.nom + " » à " + prix(p.prix) +
+      ". Est-il toujours disponible ?" + lien;
+  }
+
+  function astuce(p) {
+    var pas = p.pas || [];
+    var sites = ACHETER_VIA.filter(function (o) { return (o.type === "vinted" || o.type === "leboncoin") && pas.indexOf(o.type) < 0; })
+      .map(function (o) { return o.nom; });
+    if (!sites.length) return null;
+    return h("p", { class: "note", text: "Astuce : sur " + sites.join(" et ") + ", ton paiement et ta livraison sont protégés." });
+  }
+
+  function ouvrirAchat(p) {
+    if (p.vendu) return;
+    var msg = message(p);
+    var options = h("div", { class: "liste" });
+
+    ACHETER_VIA.forEach(function (o) {
+      if (p.pas && p.pas.indexOf(o.type) >= 0) return;
+      var lien = o.lien, detail = o.detail, apres = null;
+      if (o.type === "vinted" && p.vinted) { lien = p.vinted; detail = "Voir l'annonce de cet article"; }
+      if (o.type === "leboncoin" && p.leboncoin) { lien = p.leboncoin; detail = "Voir l'annonce de cet article"; }
+      if (o.type === "whatsapp") lien = o.lien + (o.lien.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(msg);
+      if (o.type === "copier") apres = function () { copier(msg); toast("Message copié ! Colle-le dans la discussion " + o.nom); };
+      options.append(boutonLien({ texte: o.nom, detail: detail, lien: lien, icone: o.icone, vedette: o.vedette }, apres));
+    });
+
+    var bloc = h("div", null,
+      h("div", { class: "resume" },
+        h("div", { class: "mini" }, vignette(p, "ph")),
+        h("div", null,
+          h("h2", { text: p.nom }),
+          details(p) ? h("p", { text: details(p) }) : null,
+          h("p", { class: "prix", text: prix(p.prix) })
+        )
+      ),
+      h("p", { class: "titre-opt", text: "Où veux-tu l'acheter ?" }),
+      options,
+      astuce(p)
+    );
+    try { history.replaceState(null, "", "#produit-" + p.id); } catch (e) {}
+    ouvrir(bloc, "Acheter " + p.nom);
+  }
+
+  /* ---------- Partager & QR code ---------- */
+  $("#btn-partager").addEventListener("click", function () {
+    var data = { title: MARQUE.nom, text: MARQUE.slogan, url: urlPage() };
+    if (navigator.share) navigator.share(data).catch(function () {});
+    else copier(urlPage()).then(function () { toast("Lien copié !"); });
+  });
+
+  $("#btn-qr").addEventListener("click", function () {
+    var url = urlPage();
+    var bloc;
+    if (!enLigne()) {
+      bloc = h("div", { class: "feuille-qr" },
+        h("h2", { text: "QR code" }),
+        h("p", { text: "Le QR code apparaîtra ici dès que la page sera publiée sur Internet (voir le guide de publication)." })
+      );
+    } else {
+      var src = function (taille) {
+        return "https://api.qrserver.com/v1/create-qr-code/?size=" + taille + "x" + taille + "&margin=20&ecc=M&format=png&data=" + encodeURIComponent(url);
+      };
+      bloc = h("div", { class: "feuille-qr" },
+        h("h2", { text: "Le QR code de " + MARQUE.nom }),
+        h("p", { text: "Un seul code pour tout : liens, boutique et contacts. À mettre sur tes vidéos, flyers et colis." }),
+        h("img", { class: "qr", src: src(480), alt: "QR code vers " + url, width: "240", height: "240" }),
+        h("p", { class: "url", text: url }),
+        h("div", { class: "actions" },
+          h("a", { class: "btn-sec", href: src(1200), target: "_blank", rel: "noopener" }, "Version haute qualité"),
+          h("button", { class: "btn-sec", type: "button", onclick: function () { copier(url).then(function () { toast("Lien copié !"); }); } }, "Copier le lien")
+        )
+      );
+    }
+    ouvrir(bloc, "QR code");
+  });
+
+  /* ---------- Lien direct vers un article : ta-page/#produit-3 ---------- */
+  var m = location.hash.match(/^#produit-(.+)$/);
+  if (m) {
+    var p = PRODUITS.filter(function (x) { return String(x.id) === m[1]; })[0];
+    var el = document.getElementById("produit-" + m[1]);
+    if (el) el.scrollIntoView();
+    if (p && !p.vendu) setTimeout(function () { ouvrirAchat(p); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
