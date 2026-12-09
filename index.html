@@ -507,7 +507,7 @@ footer{margin-top:44px;text-align:center;color:var(--gris-clair);font-size:12px}
         h("img", { class: "qr", src: src(480), alt: "QR code vers " + url, width: "240", height: "240" }),
         h("p", { class: "url", text: url }),
         h("div", { class: "actions" },
-          h("a", { class: "btn-sec", href: src(1200), target: "_blank", rel: "noopener" }, "Version haute qualité"),
+          h("a", { class: "btn-sec", href: src(1000), target: "_blank", rel: "noopener" }, "Version haute qualité"),
           h("button", { class: "btn-sec", type: "button", onclick: function () { copier(url).then(function () { toast("Lien copié !"); }); } }, "Copier le lien")
         )
       );
