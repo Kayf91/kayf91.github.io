@@ -33,7 +33,5 @@ const PRODUITS = [
   {"id": 7011, "nom": "Montre homme Tom Miller noire chronographe neuve", "prix": 17.0, "etat": "Neuf", "categorie": "Montres", "photos": ["photos/7011-0.jpg", "photos/7011-1.jpg", "photos/7011-2.jpg", "photos/7011-3.jpg", "photos/7011-4.jpg"], "ia": true, "photo": "photos/7011-0.jpg"},
   {"id": 7012, "nom": "Montre homme Tom Miller bicolore argent et doré neuve", "prix": 17.0, "etat": "Neuf", "categorie": "Montres", "photos": ["photos/7012-0.jpg", "photos/7012-1.jpg", "photos/7012-2.jpg", "photos/7012-3.jpg"], "ia": true, "photo": "photos/7012-0.jpg"},
   {"id": 7013, "nom": "Montre homme Arlanch lunette bleu et rouge cadran bleu neuve", "prix": 17.0, "etat": "Neuf", "categorie": "Montres", "photos": ["photos/7013-0.jpg", "photos/7013-1.jpg", "photos/7013-2.jpg", "photos/7013-3.jpg", "photos/7013-4.jpg"], "ia": true, "photo": "photos/7013-0.jpg"},
-  {"id": 700, "nom": "Montre à gousset squelette argentée avec chaîne", "prix": 19.99, "etat": "Neuf", "categorie": "Montres", "photo": "photos/700-1.jpg", "photos": ["photos/700-1.jpg"]},
-  {"id": 693, "nom": "Lancôme Clarifique Double Essence 150 ml neuf", "prix": 40.0, "etat": "Neuf", "categorie": "Beauté", "photo": "photos/693-1.jpg", "pas": ["leboncoin"], "photos": ["photos/693-1.jpg", "photos/693-2.jpg", "photos/693-3.jpg", "photos/693-4.jpg"]},
-  {"id": 681, "nom": "Avène DermAbsolu Yeux soin regard 15 ml neuf", "prix": 5.0, "etat": "Neuf", "categorie": "Beauté", "stock": 3, "photo": "photos/681-1.jpg", "pas": ["leboncoin"], "photos": ["photos/681-1.jpg"]}
+  {"id": 700, "nom": "Montre à gousset squelette argentée avec chaîne", "prix": 19.99, "etat": "Neuf", "categorie": "Montres", "photo": "photos/700-1.jpg", "photos": ["photos/700-1.jpg"]}
 ];
