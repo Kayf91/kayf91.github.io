@@ -412,7 +412,7 @@ footer{margin-top:44px;text-align:center;color:var(--gris-clair);font-size:12px}
           onclick: function () { ouvrirAchat(p); },
           onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirAchat(p); } } },
         vignette(p),
-        p.vendu ? h("span", { class: "badge noir", text: "Vendu" }) : (p.nouveau ? h("span", { class: "badge", text: "Nouveau" }) : null),
+        p.vendu ? h("span", { class: "badge noir", text: "Vendu" }) : (p.occasion ? h("span", { class: "badge noir", text: "Occasion" }) : (p.nouveau ? h("span", { class: "badge", text: "Nouveau" }) : null)),
         !p.vendu && promo ? h("span", { class: "badge noir promo", text: promo }) : null,
         p.ia ? h("span", { class: "tag-ia", text: "Non contractuelle" }) : null,
         nb > 1 ? h("span", { class: "nb-photos" }, h("span", { html: ICONES.photo, "aria-hidden": "true", style: "display:grid" }), String(nb)) : null
